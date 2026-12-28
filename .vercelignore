@@ -1,6 +1,7 @@
 node_modules
 dist
 build
+server.mjs
 .git
 .netlify
 .vercel

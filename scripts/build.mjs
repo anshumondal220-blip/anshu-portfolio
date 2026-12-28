@@ -14,7 +14,7 @@ execFileSync(process.execPath, [path.join(ROOT_DIR, 'scripts', 'generate-icons.m
 });
 
 // 2. Syntax check JS files
-for (const jsRel of ['data/quotes.js', 'app.js', 'server.mjs']) {
+for (const jsRel of ['data/quotes.js', 'assets/js/portfolio.js', 'server.mjs']) {
   execFileSync(process.execPath, ['--check', path.join(ROOT_DIR, jsRel)], {
     cwd: ROOT_DIR,
     stdio: 'inherit',
@@ -70,7 +70,7 @@ for (const tag of anchorTags) {
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
 fs.mkdirSync(DIST_DIR, { recursive: true });
 
-for (const file of ['index.html', 'styles.css', 'app.js', 'favicon.svg']) {
+for (const file of ['index.html', 'styles.css', 'favicon.svg']) {
   fs.copyFileSync(path.join(ROOT_DIR, file), path.join(DIST_DIR, file));
 }
 
