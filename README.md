@@ -21,5 +21,4 @@ Then open `http://localhost:4173/`.
 
 ## Live Site
 
-<!-- TODO: Replace with deployed Netlify URL once live -->
-Pending Netlify deployment.
+- https://anshu-mandal.netlify.app
