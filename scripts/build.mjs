@@ -14,8 +14,14 @@ execFileSync(process.execPath, [path.join(ROOT_DIR, 'scripts', 'generate-icons.m
 });
 
 // 2. Syntax check JS files
-for (const jsRel of ['data/quotes.js', 'assets/js/portfolio.js', 'server.mjs']) {
+for (const jsRel of ['data/quotes.js', 'assets/js/portfolio.js']) {
   execFileSync(process.execPath, ['--check', path.join(ROOT_DIR, jsRel)], {
+    cwd: ROOT_DIR,
+    stdio: 'inherit',
+  });
+}
+if (fs.existsSync(path.join(ROOT_DIR, 'server.mjs'))) {
+  execFileSync(process.execPath, ['--check', path.join(ROOT_DIR, 'server.mjs')], {
     cwd: ROOT_DIR,
     stdio: 'inherit',
   });
