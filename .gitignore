@@ -1,6 +1,8 @@
 node_modules/
 dist/
 build/
+.vercel
+.vercel/
 .netlify/
 .env
 .env.*

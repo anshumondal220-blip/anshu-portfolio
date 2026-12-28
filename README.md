@@ -5,9 +5,9 @@ Personal portfolio website of Anshu Mandal, a first-year B.Tech CSE (AIML) stude
 ## Tech Used
 
 - HTML5, CSS3, and Vanilla JavaScript (`requestAnimationFrame` scroll-driven `<canvas>`)
-- Native HTML5 `<video>` and `<audio>` with Web Audio / volume fade controls
+- Native HTML5 `<video>` and `<audio>` with volume fade controls
 - `simple-icons` for official brand and technology SVG logos
-- Node.js build and static server (`scripts/build.mjs`, `server.mjs`)
+- Node.js static build (`scripts/build.mjs`) and local server (`server.mjs`)
 
 ## Run Locally
 
@@ -21,4 +21,5 @@ Then open `http://localhost:4173/`.
 
 ## Live Site
 
-- https://anshu-mandal.netlify.app
+<!-- TODO: Replace with deployed Vercel URL once live -->
+Pending Vercel deployment.
