@@ -21,5 +21,4 @@ Then open `http://localhost:4173/`.
 
 ## Live Site
 
-<!-- TODO: Replace with deployed Vercel URL once live -->
-Pending Vercel deployment.
+- https://anshu-mandal.vercel.app
