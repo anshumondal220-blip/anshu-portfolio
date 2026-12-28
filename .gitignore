@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.netlify/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.mov
+*.avi
+*.mkv

@@ -1,0 +1,17 @@
+{
+  "name": "anshu-mandal-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website of Anshu Mandal featuring scroll-driven 30 FPS canvas background, hardware prototypes, and AI-powered web projects.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "preview": "node server.mjs --dir dist"
+  },
+  "dependencies": {
+    "simple-icons": "^16.3.0"
+  }
+}
