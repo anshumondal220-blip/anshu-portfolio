@@ -645,7 +645,9 @@
         updateButtonUI(true);
         fadeVolume(0, targetVolume, FADE_MS);
       } catch {
+        userEnabledInSession = false;
         isPlaying = false;
+        widget.classList.remove('is-volume-open');
         updateButtonUI(false);
       }
     }
@@ -663,7 +665,7 @@
     toggleBtn.addEventListener(
       'click',
       () => {
-        if (isPlaying) {
+        if (isPlaying || userEnabledInSession) {
           widget.classList.remove('is-volume-open');
           userEnabledInSession = false;
           try {
