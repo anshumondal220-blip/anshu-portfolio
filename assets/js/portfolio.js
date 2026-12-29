@@ -1027,11 +1027,11 @@
 
           const body = `Hi Anshu,\n\n${message}\n\nFrom: ${name} (${email})`;
           const mailtoUrl =
-            `mailto:anshu.mandal2026@iem.edu.in` +
+            `mailto:anshumondal220@gmail.com` +
             `?subject=${encodeURIComponent(subject)}` +
             `&body=${encodeURIComponent(body)}`;
 
-          formStatus.textContent = 'Opening your email client to send to anshu.mandal2026@iem.edu.in...';
+          formStatus.textContent = 'Opening your email client to send to anshumondal220@gmail.com...';
           window.location.href = mailtoUrl;
         },
         { signal }
