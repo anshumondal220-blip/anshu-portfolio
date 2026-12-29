@@ -447,7 +447,6 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'quote-dot';
-      btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-label', `Show quote ${index + 1} (${quote.source})`);
       btn.addEventListener('click', () => goTo(index), { signal });
       return btn;
@@ -465,7 +464,7 @@
       dotButtons.forEach((btn, i) => {
         const active = i === activeIndex;
         btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
+        btn.setAttribute('aria-current', active ? 'true' : 'false');
       });
     }
 
@@ -502,12 +501,25 @@
       startAuto();
     }, { signal });
 
-    carouselEl.addEventListener('focusin', () => {
+    const isKeyboardFocus = (el) => {
+      if (!(el instanceof Element)) return false;
+      try {
+        return el.matches(':focus-visible');
+      } catch {
+        return true;
+      }
+    };
+
+    carouselEl.addEventListener('focusin', (event) => {
+      if (!isKeyboardFocus(event.target)) return;
       isFocused = true;
       stopAuto();
     }, { signal });
 
-    carouselEl.addEventListener('focusout', () => {
+    carouselEl.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && carouselEl.contains(event.relatedTarget)) {
+        return;
+      }
       isFocused = false;
       startAuto();
     }, { signal });
@@ -623,6 +635,12 @@
       try {
         audio.volume = 0;
         await audio.play();
+        if (!userEnabledInSession || document.hidden || signal.aborted) {
+          audio.pause();
+          isPlaying = false;
+          updateButtonUI(false);
+          return;
+        }
         isPlaying = true;
         updateButtonUI(true);
         fadeVolume(0, targetVolume, FADE_MS);
@@ -645,8 +663,8 @@
     toggleBtn.addEventListener(
       'click',
       () => {
-        widget.classList.add('is-volume-open');
         if (isPlaying) {
+          widget.classList.remove('is-volume-open');
           userEnabledInSession = false;
           try {
             localStorage.setItem(PREF_KEY, 'off');
@@ -655,6 +673,7 @@
           }
           stopPlayback();
         } else {
+          widget.classList.add('is-volume-open');
           userEnabledInSession = true;
           try {
             localStorage.setItem(PREF_KEY, 'on');
@@ -805,6 +824,20 @@
     const revealItems = Array.from(document.querySelectorAll('.reveal'));
     let revealObserver = null;
 
+    function revealVisibleNow() {
+      const viewTop = -40;
+      const viewBottom = (window.innerHeight || document.documentElement.clientHeight) + 40;
+      for (const item of revealItems) {
+        if (item.classList.contains('is-visible')) continue;
+        const rect = item.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) continue;
+        if (rect.top < viewBottom && rect.bottom > viewTop) {
+          item.classList.add('is-visible');
+          revealObserver?.unobserve(item);
+        }
+      }
+    }
+
     if ('IntersectionObserver' in window && revealItems.length > 0) {
       revealObserver = new IntersectionObserver(
         (entries, obs) => {
@@ -815,11 +848,13 @@
             }
           }
         },
-        { rootMargin: '0px 0px -50px 0px', threshold: 0.04 }
+        { rootMargin: '0px 0px 40px 0px', threshold: 0.01 }
       );
       for (const item of revealItems) {
         revealObserver.observe(item);
       }
+      requestAnimationFrame(revealVisibleNow);
+      window.addEventListener('hashchange', () => requestAnimationFrame(revealVisibleNow), { signal });
     } else {
       for (const item of revealItems) {
         item.classList.add('is-visible');
@@ -1008,6 +1043,7 @@
     // 8. Contact Quick-Message Mail Composer
     const contactForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (contactForm instanceof HTMLFormElement && formStatus) {
       contactForm.addEventListener(
@@ -1020,8 +1056,28 @@
           const subject = String(formData.get('subject') || '').trim();
           const message = String(formData.get('message') || '').trim();
 
-          if (!name || !email || !email.includes('@') || !subject || !message) {
+          const checks = [
+            { field: contactForm.elements.namedItem('name'), valid: Boolean(name) },
+            { field: contactForm.elements.namedItem('email'), valid: emailPattern.test(email) },
+            { field: contactForm.elements.namedItem('subject'), valid: Boolean(subject) },
+            { field: contactForm.elements.namedItem('message'), valid: Boolean(message) },
+          ];
+
+          let firstInvalid = null;
+          for (const { field, valid } of checks) {
+            if (field instanceof HTMLElement) {
+              if (valid) {
+                field.removeAttribute('aria-invalid');
+              } else {
+                field.setAttribute('aria-invalid', 'true');
+                if (!firstInvalid) firstInvalid = field;
+              }
+            }
+          }
+
+          if (firstInvalid) {
             formStatus.textContent = 'Please complete your name, valid email, subject, and message.';
+            firstInvalid.focus();
             return;
           }
 
